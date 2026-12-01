@@ -1,0 +1,13 @@
+[
+  {
+    "stepTitle": "安装",
+    "items": [
+      {
+        "type": "tips",
+        "field": "wizard_tips",
+        "label": "说明",
+        "helpText": "本应用只做“安全追加”：新增一个独立 swap 文件并启用，绝不会关闭或重建系统现有的 /swapfile。安装后打开「Swap 安全扩容」即可设置大小并一键追加。"
+      }
+    ]
+  }
+]

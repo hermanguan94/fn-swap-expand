@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Swap 安全扩容</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Swap 安全扩容</h1>
+      <p class="sub">默认只追加独立 swap 文件；移除时可在下方选择任意 swap（含系统项），均有内存安全校验</p>
+    </header>
+
+    <section class="card">
+      <div class="statusline">
+        <span class="dot" id="dot"></span>
+        <span id="badge">加载中…</span>
+      </div>
+      <div class="grid4">
+        <div><label>内存</label><b id="mem">-</b></div>
+        <div><label>Swap 已用</label><b id="swap">-</b></div>
+        <div><label>swappiness</label><b id="swapness">-</b></div>
+        <div><label>运行身份</label><b id="who">-</b></div>
+      </div>
+      <table id="swaps">
+        <thead><tr><th>文件</th><th>大小</th><th>已用</th><th>类型</th><th>开机自启</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p class="hint" id="noRootHint" hidden>当前不是以 root 运行，无法执行追加/移除。请通过应用中心的「Swap 安全扩容」正常打开。</p>
+    </section>
+
+    <section class="card">
+      <h2>追加 swap</h2>
+      <div class="grid2">
+        <div><label>大小 (MB)</label><input id="size" type="number" min="128" step="512" value="8192"></div>
+        <div><label>文件路径</label><input id="path" type="text" value="/swapfile2"></div>
+      </div>
+      <label class="chk"><input id="auto" type="checkbox" checked> 开机会自动启用（写入 /etc/fstab）</label>
+      <button id="btnAdd" class="primary">追加并启用</button>
+    </section>
+
+    <section class="card">
+      <h2>移除 swap（本应用 + 系统/外部均可选）</h2>
+      <select id="removeSel"></select>
+      <button id="btnRemove" class="danger" disabled>移除选中的 swap</button>
+      <p class="hint">可移除列表中的任意 swap（不管是否本应用创建）。删除前会先检查可用内存是否足够承接该 swap 的已用数据，不够则拒绝，避免 OOM；移除系统项也会清理其 /etc/fstab 条目。</p>
+    </section>
+
+    <section class="card">
+      <h2>开机自启（/etc/fstab）</h2>
+      <p class="hint">把当前已启用、但 /etc/fstab 里缺失的 swap（例如旧版本追加的 /swapfile）补写进 fstab，重启后自动启用。上方表格「开机自启」列可查看是否已写入。</p>
+      <button id="btnRepairFstab" class="ghost">修复开机自启（补写 /etc/fstab）</button>
+    </section>
+
+    <section class="card">
+      <h2>swappiness 调整</h2>
+      <div class="grid2">
+        <div><label>当前 swappiness</label><b id="swCur">-</b> <span class="muted" id="swOrig"></span></div>
+        <div><label>设为 (0-100)</label><input id="swVal" type="number" min="0" max="100" step="1" value="10"></div>
+      </div>
+      <label class="chk"><input id="swPersist" type="checkbox"> 重启后仍生效（写入 /etc/sysctl.d/99-fnswap-swappiness.conf）</label>
+      <div class="btnrow">
+        <button id="btnSw" class="primary">应用 swappiness</button>
+        <button id="btnSwRestore" class="ghost">恢复原始值</button>
+      </div>
+      <p class="hint">数值越低越倾向少用 swap（0-100）。「恢复」会回到首次调整前记录的原值（无记录则 60）。</p>
+    </section>
+
+    <section class="card">
+      <h2>占用 Swap 的程序</h2>
+      <div class="row-between"><span class="muted" id="swapUsageSum">-</span><button id="btnUsage" class="ghost">刷新</button></div>
+      <table id="usageTable">
+        <thead><tr><th>程序</th><th>占用</th><th>占比</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <button id="btnUsageMore" class="ghost" hidden>展开全部</button>
+      <p class="hint">数据来自 /proc/*/status 的 VmSwap（被换出到 swap 的匿名内存），仅统计当前存在 swap 占用的进程。</p>
+    </section>
+
+    <pre id="log" class="log"></pre>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
