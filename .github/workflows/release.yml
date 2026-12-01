@@ -1,0 +1,17 @@
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # 说明：.fpk 是本地用 fnOS 自带 fnpack 构建的产物，不进 git，
+      # 因此 CI 里不自动构建/附带；请在 GitHub Release 页面手动上传 *.fpk。
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
