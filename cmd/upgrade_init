@@ -1,5 +1,16 @@
 #!/bin/bash
+### 升级前：保留原有端口设置；若本次升级向导提供了合法端口则更新。
+ETC="${TRIM_PKGETC:-/var/apps/fn-swap-expand/etc}"
+mkdir -p "$ETC" 2>/dev/null
 
-### This script is called before the user upgrades the application.
-
+PORT="${wizard_port:-}"
+case "$PORT" in
+  ''|*[!0-9]*) : ;;   # 未提供或非法 -> 不动原值
+  *)
+    if [ "$PORT" -ge 1 ] 2>/dev/null && [ "$PORT" -le 65535 ] 2>/dev/null; then
+      printf 'port=%s\n' "$PORT" > "${ETC}/port.conf" 2>/dev/null
+      chmod 644 "${ETC}/port.conf" 2>/dev/null
+    fi
+    ;;
+esac
 exit 0

@@ -17,6 +17,7 @@ D_CONFIG_AUTO=true
 D_SWAPPINESS=10
 SWAPPINESS_ORIG_FILE="${ETC_DIR}/swappiness.orig"
 SYSCTL_FILE="/etc/sysctl.d/99-fnswap-swappiness.conf"
+PORT_FILE="${ETC_DIR}/port.conf"
 
 mkdir -p "${ETC_DIR}" 2>/dev/null
 touch "${MANAGED_FILE}" 2>/dev/null
@@ -56,6 +57,14 @@ save_conf() {
     echo "path=${2}"
     echo "auto_enable=${3}"
   } > "${CONF_FILE}"
+}
+# 读取安装向导设定的端口（仅记录/展示，不监听）；非法/缺失回落 8099
+read_port() {
+  local p=""
+  [ -r "${PORT_FILE}" ] && p=$(grep -E '^port=' "${PORT_FILE}" | head -1 | cut -d= -f2)
+  case "$p" in ''|*[!0-9]*) p=8099 ;; esac
+  if ! { [ "$p" -ge 1 ] 2>/dev/null && [ "$p" -le 65535 ] 2>/dev/null; }; then p=8099; fi
+  echo "$p"
 }
 
 valid_path() {
@@ -120,6 +129,7 @@ managed_del() {
 
 build_status() {
   load_conf
+  local port; port=$(read_port)
   local uid root=false; uid=$(id -u 2>/dev/null); [ "$uid" = "0" ] && root=true
   local swap_tot=0 swap_used=0 mem_tot=0 mem_avail=0
   mem_tot=$(awk '/^MemTotal:/{print $2}' /proc/meminfo)
@@ -150,7 +160,7 @@ build_status() {
   local sw_orig_json="null"; case "${sw_orig:-}" in ''|*[!0-9]*) : ;; *) sw_orig_json="${sw_orig}" ;; esac
   local body
   body=$(cat <<JSON
-{"ok":true,"root":${root},"swappiness":${swappiness:-0},"swappiness_original":${sw_orig_json},"swappiness_persist":${sw_persist},"mem_total_kb":${mem_tot:-0},"mem_available_kb":${mem_avail:-0},"swap_total_kb":${swap_tot:-0},"swap_used_kb":${swap_used:-0},"swaps":[${swlist}],"managed":[${managed_json}],"defaults":{"size_mb":${SIZE_MB:-0},"path":"$(esc "$SAVED_PATH")","auto_enable":${AUTO_ENABLE}}}
+{"ok":true,"root":${root},"port":${port},"swappiness":${swappiness:-0},"swappiness_original":${sw_orig_json},"swappiness_persist":${sw_persist},"mem_total_kb":${mem_tot:-0},"mem_available_kb":${mem_avail:-0},"swap_total_kb":${swap_tot:-0},"swap_used_kb":${swap_used:-0},"swaps":[${swlist}],"managed":[${managed_json}],"defaults":{"size_mb":${SIZE_MB:-0},"path":"$(esc "$SAVED_PATH")","auto_enable":${AUTO_ENABLE}}}
 JSON
 )
   ok_json "$body"

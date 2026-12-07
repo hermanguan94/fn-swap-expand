@@ -1,5 +1,13 @@
 #!/bin/bash
+### 安装前：记录安装向导里设置的端口号（仅记录/展示，不监听）
+### 端口来自向导字段 wizard_port；非法/缺失回落 8099。
 
-### This script is called before the user installs the application.
+PORT="${wizard_port:-8099}"
+case "$PORT" in ''|*[!0-9]*) PORT=8099 ;; esac
+if ! { [ "$PORT" -ge 1 ] 2>/dev/null && [ "$PORT" -le 65535 ] 2>/dev/null; }; then PORT=8099; fi
 
+ETC="${TRIM_PKGETC:-/var/apps/fn-swap-expand/etc}"
+mkdir -p "$ETC" 2>/dev/null
+printf 'port=%s\n' "$PORT" > "${ETC}/port.conf" 2>/dev/null
+chmod 644 "${ETC}/port.conf" 2>/dev/null
 exit 0

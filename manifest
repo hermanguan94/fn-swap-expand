@@ -1,5 +1,5 @@
 appname                    = fn-swap-expand
-version                    = 1.1.6
+version                    = 1.1.7
 display_name               = Swap 安全扩容
 desc                       = 为飞牛 NAS 安全追加 swap：只新增独立交换文件，绝不关闭或重建系统现有的 swap，避免低内存换页时 OOM 崩溃。
 platform                   = all

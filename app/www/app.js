@@ -27,6 +27,7 @@ function render(st) {
   $("swap").textContent = gb(st.swap_used_kb) + " / " + gb(st.swap_total_kb);
   $("swapness").textContent = st.swappiness;
   $("noRootHint").hidden = !!st.root;
+  if ($("portLine")) $("portLine").textContent = "安装设定的端口：" + (st.port != null ? st.port : "-") + "（仅记录/展示，不单独监听）";
 
   $("swCur").textContent = st.swappiness;
   $("swOrig").textContent = (st.swappiness_original != null) ? "（原始 " + st.swappiness_original + "）" : "（尚无原始记录）";

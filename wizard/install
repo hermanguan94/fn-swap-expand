@@ -1,12 +1,31 @@
 [
   {
-    "stepTitle": "安装",
+    "stepTitle": "安装说明",
     "items": [
       {
         "type": "tips",
         "field": "wizard_tips",
         "label": "说明",
         "helpText": "本应用只做“安全追加”：新增一个独立 swap 文件并启用，绝不会关闭或重建系统现有的 /swapfile。安装后打开「Swap 安全扩容」即可设置大小并一键追加。"
+      }
+    ]
+  },
+  {
+    "stepTitle": "端口设置（可改）",
+    "items": [
+      {
+        "type": "text",
+        "field": "wizard_port",
+        "label": "服务端口号（仅记录并在界面展示，不单独监听）",
+        "initValue": "8099",
+        "rules": [
+          { "required": true, "message": "请填写端口号" },
+          { "pattern": "^[0-9]{4,5}$", "message": "端口须为 1024-65535 的数字" }
+        ]
+      },
+      {
+        "type": "tips",
+        "helpText": "该端口仅用于记录与界面展示（排障/留档参考），<b>不改变应用访问方式</b>——本应用仍通过应用中心的「Swap 安全扩容」入口访问，不会单独监听该端口。留空或非法时按 8099 处理。"
       }
     ]
   }

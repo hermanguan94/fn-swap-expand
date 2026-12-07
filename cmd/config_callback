@@ -1,5 +1,16 @@
 #!/bin/bash
+### 应用设置变更后：若设置了 wizard_port 则更新记录（仅记录/展示，不监听）。
+ETC="${TRIM_PKGETC:-/var/apps/fn-swap-expand/etc}"
+mkdir -p "$ETC" 2>/dev/null
 
-### This script is called after the user change environment variables in application setting page.
-
+PORT="${wizard_port:-}"
+case "$PORT" in
+  ''|*[!0-9]*) : ;;
+  *)
+    if [ "$PORT" -ge 1 ] 2>/dev/null && [ "$PORT" -le 65535 ] 2>/dev/null; then
+      printf 'port=%s\n' "$PORT" > "${ETC}/port.conf" 2>/dev/null
+      chmod 644 "${ETC}/port.conf" 2>/dev/null
+    fi
+    ;;
+esac
 exit 0
