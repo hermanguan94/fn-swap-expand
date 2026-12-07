@@ -2,7 +2,7 @@
     ".url": {
         "fn-swap-expand.Application": {
             "title": "Swap 安全扩容",
-            "desc": "安全追加 swap（不动系统现有 swap）",
+            "desc": "小 RAM 玩家神器：安全追加 swap，不动系统现有 swap",
             "icon": "images/icon_{0}.png",
             "type": "iframe",
             "url": "/cgi/ThirdParty/fn-swap-expand/index.cgi/",

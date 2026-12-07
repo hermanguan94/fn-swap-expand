@@ -1,6 +1,24 @@
 const $ = (id) => document.getElementById(id);
 const sleep = (ms) => new Promise((res) => setTimeout(res, ms));
 
+// 主题：浅色/深色切换（localStorage 记忆）
+(function initTheme(){
+  const saved = localStorage.getItem("fnswap-theme");
+  const theme = saved === "light" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", theme);
+})();
+function currentTheme(){ return document.documentElement.getAttribute("data-theme")==="light" ? "light" : "dark"; }
+function updateThemeBtn(theme){
+  const b = $("btnTheme"); if(!b) return;
+  b.textContent = theme === "light" ? "☀️ 浅色" : "🌙 深色";
+  b.title = "当前：" + (theme==="light"?"浅色":"深色") + "，点击切换";
+}
+function applyTheme(theme){
+  document.documentElement.setAttribute("data-theme", theme);
+  try { localStorage.setItem("fnswap-theme", theme); } catch(_) {}
+  updateThemeBtn(theme);
+}
+
 function mb(kb) { return (kb / 1024).toFixed(0) + " MB"; }
 function gb(kb) { return (kb / 1024 / 1024).toFixed(2) + " GB"; }
 function logLine(s) {
@@ -235,5 +253,10 @@ async function doRepairFstab() {
 }
 $("btnRepairFstab").addEventListener("click", doRepairFstab);
 
+(function themeBoot(){
+  updateThemeBtn(currentTheme());
+  const b = $("btnTheme");
+  if (b) b.addEventListener("click", () => applyTheme(currentTheme()==="light" ? "dark" : "light"));
+})();
 refresh();
 loadUsage();

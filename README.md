@@ -1,6 +1,8 @@
 # Swap 安全扩容（fn-swap-expand）
 
-> 开发者 / Developer: **Herman** · 版本 **v1.1.7** · 许可证 MIT
+> 开发者 / Developer: **Herman** · 版本 **v1.1.8** · 许可证 MIT
+>
+> 🧩 飞牛 NAS「小 RAM」玩家神器：飞牛 fpk 生态越来越丰富，RAM 慢慢不够用了——安全给 NAS 追加 swap，防 OOM、保稳定。
 
 面向飞牛 fnOS 的第三方应用：**安全地给 NAS 追加 swap**，并管理 swap 的查看、swappiness 调整与移除。设计原则只有一句：**只新增独立 swap 文件，绝不 `swapoff` / 重建系统现有的 `/swapfile`**，避免低内存换页时把系统搞崩（OOM）。
 
@@ -107,7 +109,7 @@ ICON.PNG, ICON_256.PNG # 应用图标（64 / 256）
 
 ## 十二、变更记录
 
-见 [CHANGELOG.md](CHANGELOG.md)（当前 **v1.1.7**）。
+见 [CHANGELOG.md](CHANGELOG.md)（当前 **v1.1.8**）。
 
 ## 许可
 
