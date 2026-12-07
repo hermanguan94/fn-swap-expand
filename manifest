@@ -1,5 +1,5 @@
 appname                    = fn-swap-expand
-version                    = 1.1.8
+version                    = 1.1.9
 display_name               = Swap 安全扩容
 desc                       = 飞牛 NAS「小 RAM」玩家神器：飞牛 fpk 生态越来越丰富，RAM 慢慢不够用——安全追加 swap，只新增独立交换文件、绝不动系统现有 swap，避免低内存换页时 OOM。
 platform                   = all
